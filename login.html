@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar — ADT</title>
+    <meta name="theme-color" content="#07080f">
+    <link rel="icon" href="./images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+    <script type="importmap">
+        { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+    </script>
+</head>
+<body>
+    <canvas id="bg3d" aria-hidden="true"></canvas>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <a href="index.html" class="btn btn-ghost btn-sm back-home"><i class="fa-solid fa-arrow-left-long"></i> Início</a>
+
+    <main class="auth">
+        <div class="auth-card">
+            <aside class="auth-side">
+                <div>
+                    <a href="index.html" class="brand"><img src="./images/logo.png" alt="">ADT</a>
+                </div>
+                <div class="cube-stage" aria-hidden="true">
+                    <div class="cube">
+                        <span><img src="./images/logo.png" alt=""></span><span><img src="./images/logo.png" alt=""></span>
+                        <span><img src="./images/logo.png" alt=""></span><span><img src="./images/logo.png" alt=""></span>
+                        <span></span><span></span>
+                    </div>
+                </div>
+                <div>
+                    <h1>Bem-vindo <span class="grad-text">de volta!</span></h1>
+                    <p>Acesse sua conta para continuar criando, editando e publicando seus sites.</p>
+                </div>
+            </aside>
+
+            <section class="auth-form">
+                <h2>Entrar</h2>
+                <p class="subtitle">Use seu usuário e senha.</p>
+                <div id="formAlert" class="form-alert" role="alert" hidden></div>
+
+                <form action="login.php" method="post" novalidate>
+                    <div class="field">
+                        <label for="username">Usuário</label>
+                        <div class="input-wrap">
+                            <i class="fa-regular fa-user"></i>
+                            <input id="username" type="text" name="username" placeholder="seu.usuario" autocomplete="username" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="password">Senha</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-lock"></i>
+                            <input id="password" type="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+                            <button type="button" class="toggle-pass" data-toggle-password aria-label="Mostrar senha"><i class="fa-regular fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Entrar <i class="fa-solid fa-arrow-right-long"></i></button>
+                </form>
+
+                <p class="switch">Ainda não tem conta? <a href="register.html">Cadastre-se</a></p>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/main.js" defer></script>
+    <script type="module" src="js/scene.js"></script>
+</body>
+</html>

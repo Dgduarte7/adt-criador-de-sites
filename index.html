@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADT — A nova geração de layouts do Brasil</title>
+    <meta name="description" content="ADT transforma ideias em sites modernos, responsivos e prontos para publicar com um clique.">
+    <meta name="theme-color" content="#07080f">
+    <link rel="icon" href="./images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+    </script>
+</head>
+<body>
+    <canvas id="bg3d" aria-hidden="true"></canvas>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <!-- NAVEGAÇÃO -->
+    <nav class="nav" id="nav">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="#topo" class="brand"><img src="./images/logo.png" alt="">ADT</a>
+                <ul class="nav-links">
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#exemplos">Exemplos</a></li>
+                    <li><a href="#como-funciona">Como funciona</a></li>
+                    <li><a href="layouts.html">Modelos</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-ghost btn-sm">Entrar</a>
+                    <a href="register.html" class="btn btn-primary btn-sm">Criar conta</a>
+                    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="topo">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <span class="eyebrow reveal"><span class="dot"></span>Seja bem-vindo à ADT</span>
+                <h1 class="reveal" style="--d:.1s">A nova geração de <span class="grad-text">layouts</span> do Brasil.</h1>
+                <p class="hero-sub reveal" style="--d:.2s">Transformamos ideias em experiências online inovadoras. Do conceito ao site no ar, descubra como construir o seu site ideal.</p>
+                <div class="hero-cta reveal" style="--d:.3s">
+                    <a href="layouts.html" class="btn btn-primary">Criar meu site <i class="fa-solid fa-arrow-right-long"></i></a>
+                    <a href="#servicos" class="btn btn-ghost">Saiba mais</a>
+                </div>
+                <div class="hero-stats reveal" style="--d:.4s">
+                    <div><strong>6</strong><span>modelos prontos</span></div>
+                    <div><strong>100%</strong><span>responsivo</span></div>
+                    <div><strong>24h</strong><span>de suporte</span></div>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal" id="heroVisual" style="--d:.2s">
+                <div class="hero-visual-inner" id="heroVisualInner">
+                    <div class="halo"></div>
+                    <div class="ring-deco"></div>
+                    <img class="hand" src="./images/header-img.png" alt="Mão robótica segurando um átomo holográfico">
+                    <canvas id="atom3d" aria-hidden="true"></canvas>
+                </div>
+            </div>
+        </div>
+        <a href="#servicos" class="scroll-hint" aria-label="Rolar para serviços"></a>
+    </header>
+
+    <main>
+        <!-- SERVIÇOS -->
+        <section id="servicos">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="kicker">ADT Team</span>
+                    <h2>Serviços pensados para <span class="grad-text">crescer com você</span></h2>
+                    <p>Tudo que você precisa para ter uma presença digital profissional, sem complicação.</p>
+                </div>
+                <div class="cards">
+                    <article class="card reveal" data-tilt>
+                        <div class="card-icon"><i class="fa-solid fa-display"></i></div>
+                        <h3>Web Design</h3>
+                        <p>A arte de criar experiências digitais cativantes e funcionais. Além da estética, cuidamos da usabilidade, acessibilidade e de uma navegação intuitiva, para que cada visitante encontre o que procura rápido.</p>
+                    </article>
+                    <article class="card reveal" data-tilt style="--d:.1s">
+                        <div class="card-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                        <h3>Sites Responsivos</h3>
+                        <p>Seu site se adapta a qualquer tela sem perder qualidade. Conteúdo otimizado para smartphones, tablets e computadores, com navegação agradável em todos eles.</p>
+                    </article>
+                    <article class="card reveal" data-tilt style="--d:.2s">
+                        <div class="card-icon"><i class="fa-solid fa-headset"></i></div>
+                        <h3>Suporte 24 horas</h3>
+                        <p>Assistência contínua a qualquer hora do dia ou da noite. Resolvemos problemas rápido e fortalecemos a confiança entre você, seus clientes e a sua marca.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXEMPLOS -->
+        <section id="exemplos" class="showcase">
+            <div class="container showcase-grid">
+                <div class="phone-stage reveal">
+                    <div class="phone" id="phone">
+                        <img src="./images/iPhone-13-PRO-learning-zone.github 1.png" alt="Exemplo de site feito pela ADT exibido em um celular">
+                        <div class="glare"></div>
+                        <div class="shadow"></div>
+                    </div>
+                    <div class="floating-chip chip-a"><i class="fa-solid fa-bolt"></i> Carrega em &lt; 1s</div>
+                    <div class="floating-chip chip-b"><i class="fa-solid fa-mobile-screen"></i> Mobile first</div>
+                </div>
+                <div class="showcase-copy">
+                    <span class="kicker reveal">Portfólio</span>
+                    <h2 class="reveal" style="--d:.1s">Exemplo de como são <span class="grad-text">nossos sites</span></h2>
+                    <p class="lead reveal" style="--d:.2s">Nossos sites são vitrines virtuais: cada página é projetada nos mínimos detalhes, das cores à disposição do conteúdo, para criar uma experiência envolvente e intuitiva.</p>
+                    <ul class="feature-list reveal" style="--d:.3s">
+                        <li><i class="fa-solid fa-check"></i> Design moderno e personalizável</li>
+                        <li><i class="fa-solid fa-check"></i> Otimizado para buscadores (SEO)</li>
+                        <li><i class="fa-solid fa-check"></i> Pronto para celular desde o primeiro pixel</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMO FUNCIONA -->
+        <section id="como-funciona">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="kicker">Passo a passo</span>
+                    <h2>Como criar seu próprio <span class="grad-text">site grátis?</span></h2>
+                    <p>Três passos. Sem código, sem dor de cabeça.</p>
+                </div>
+                <div class="cards">
+                    <article class="card reveal" data-tilt>
+                        <span class="step">01</span>
+                        <div class="card-icon"><i class="fa-solid fa-user-plus"></i></div>
+                        <h3>Registre-se</h3>
+                        <p>O primeiro passo para acessar recursos exclusivos e deixar sua marca no mundo digital. Leva menos de um minuto.</p>
+                    </article>
+                    <article class="card reveal" data-tilt style="--d:.1s">
+                        <span class="step">02</span>
+                        <div class="card-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h3>Escolha seu design</h3>
+                        <p>Personalize e expresse sua identidade com modelos que unem estética, funcionalidade e autenticidade.</p>
+                    </article>
+                    <article class="card reveal" data-tilt style="--d:.2s">
+                        <span class="step">03</span>
+                        <div class="card-icon"><i class="fa-solid fa-globe"></i></div>
+                        <h3>Publique com um clique</h3>
+                        <p>Finalize e coloque no ar instantaneamente. Economize tempo e leve suas ideias para o mundo todo.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section>
+            <div class="container">
+                <div class="cta-box reveal">
+                    <span class="kicker">Comece agora</span>
+                    <h2 style="margin-top:14px">Seu próximo site começa <span class="grad-text">aqui.</span></h2>
+                    <p>Escolha um modelo, personalize do seu jeito e publique hoje mesmo.</p>
+                    <a href="layouts.html" class="btn btn-primary">Criar seu layout <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="#topo" class="brand"><img src="./images/logo.png" alt="">ADT</a>
+            <span>© <span data-year>2026</span> ADT • Todos os direitos reservados</span>
+            <div class="socials">
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+    <script type="module" src="js/scene.js"></script>
+</body>
+</html>

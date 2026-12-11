@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escolha seu modelo — ADT</title>
+    <meta name="theme-color" content="#07080f">
+    <link rel="icon" href="./images/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="layouts.css">
+    <script type="importmap">
+        { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+    </script>
+</head>
+<body>
+    <canvas id="bg3d" aria-hidden="true"></canvas>
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <nav class="nav" id="nav">
+        <div class="container">
+            <div class="nav-inner">
+                <a href="index.html" class="brand"><img src="./images/logo.png" alt="">ADT</a>
+                <div class="nav-actions" id="navActions">
+                    <a href="login.html" class="btn btn-ghost btn-sm">Entrar</a>
+                    <a href="register.html" class="btn btn-primary btn-sm">Criar conta</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="gallery">
+        <div class="container">
+            <section class="my-sites" id="mySites" hidden>
+                <div class="my-head"><h2>Meus sites</h2><span id="mySitesCount"></span></div>
+                <div class="my-list" id="mySitesList"></div>
+            </section>
+
+            <div class="section-head reveal">
+                <span class="kicker">Modelos</span>
+                <h2>Escolha seu <span class="grad-text">modelo de site</span></h2>
+                <p>Escolha o que mais gostar e personalize o seu novo website.</p>
+            </div>
+
+            <div class="filters reveal" style="--d:.1s" role="tablist" aria-label="Filtrar modelos">
+                <button class="filter active" data-filter="todos">Todos</button>
+                <button class="filter" data-filter="negocios">Negócios</button>
+                <button class="filter" data-filter="criativo">Criativo</button>
+                <button class="filter" data-filter="loja">Loja</button>
+            </div>
+
+            <div class="templates" id="templates">
+                <!-- 1 -->
+                <article class="card tpl reveal" data-tilt="8" data-cat="criativo" data-name="Portfólio Neon" data-key="neon" tabindex="0">
+                    <span class="check"><i class="fa-solid fa-check"></i></span>
+                    <div class="preview p-neon">
+                        <div class="bar"><i></i><i></i><i></i></div>
+                        <div class="body">
+                            <div class="row cols-2" style="align-items:center">
+                                <div class="row"><div class="ln big w80"></div><div class="ln acc w60"></div><div class="ln w70"></div><div class="pill"></div></div>
+                                <div class="blk" style="aspect-ratio:1;border-radius:50%"></div>
+                            </div>
+                            <div class="row cols-3"><div class="blk soft" style="height:34px"></div><div class="blk soft" style="height:34px"></div><div class="blk soft" style="height:34px"></div></div>
+                        </div>
+                    </div>
+                    <div class="tpl-info"><div><h3>Portfólio Neon</h3><p>Para designers e devs</p></div><span class="tpl-tag">Criativo</span></div>
+                </article>
+
+                <!-- 2 -->
+                <article class="card tpl reveal" data-tilt="8" data-cat="loja" data-name="Loja Aurora" data-key="aurora" tabindex="0" style="--d:.08s">
+                    <span class="check"><i class="fa-solid fa-check"></i></span>
+                    <div class="preview p-aurora">
+                        <div class="bar"><i></i><i></i><i></i></div>
+                        <div class="body">
+                            <div class="row center"><div class="ln big w50"></div><div class="ln w40"></div></div>
+                            <div class="row cols-4">
+                                <div class="row"><div class="blk" style="height:44px"></div><div class="ln w70"></div></div>
+                                <div class="row"><div class="blk" style="height:44px"></div><div class="ln w50"></div></div>
+                                <div class="row"><div class="blk" style="height:44px"></div><div class="ln w70"></div></div>
+                                <div class="row"><div class="blk" style="height:44px"></div><div class="ln w60"></div></div>
+                            </div>
+                            <div class="pill" style="justify-self:center"></div>
+                        </div>
+                    </div>
+                    <div class="tpl-info"><div><h3>Loja Aurora</h3><p>E-commerce leve e elegante</p></div><span class="tpl-tag">Loja</span></div>
+                </article>
+
+                <!-- 3 -->
+                <article class="card tpl reveal" data-tilt="8" data-cat="negocios" data-name="Restaurante Brasa" data-key="brasa" tabindex="0" style="--d:.16s">
+                    <span class="check"><i class="fa-solid fa-check"></i></span>
+                    <div class="preview p-brasa">
+                        <div class="bar"><i></i><i></i><i></i></div>
+                        <div class="body">
+                            <div class="blk hero-img" style="height:64px;opacity:1"></div>
+                            <div class="row center"><div class="ln big w60"></div><div class="ln w40"></div></div>
+                            <div class="row cols-2"><div class="blk soft" style="height:30px"></div><div class="blk soft" style="height:30px"></div></div>
+                        </div>
+                    </div>
+                    <div class="tpl-info"><div><h3>Restaurante Brasa</h3><p>Cardápio e reservas</p></div><span class="tpl-tag">Negócios</span></div>
+                </article>
+
+                <!-- 4 -->
+                <article class="card tpl reveal" data-tilt="8" data-cat="negocios" data-name="Startup Orbit" data-key="orbit" tabindex="0">
+                    <span class="check"><i class="fa-solid fa-check"></i></span>
+                    <div class="preview p-orbit">
+                        <div class="bar"><i></i><i></i><i></i></div>
+                        <div class="body">
+                            <div class="row cols-2" style="align-items:center">
+                                <div class="row"><div class="ln acc w30"></div><div class="ln big w80"></div><div class="ln big w60"></div><div class="ln w70"></div><div class="pill"></div></div>
+                                <div class="planet"></div>
+                            </div>
+                            <div class="row cols-4"><div class="ln w60"></div><div class="ln w60"></div><div class="ln w60"></div><div class="ln w60"></div></div>
+                        </div>
+                    </div>
+                    <div class="tpl-info"><div><h3>Startup Orbit</h3><p>Landing de produto SaaS</p></div><span class="tpl-tag">Negócios</span></div>
+                </article>
+
+                <!-- 5 -->
+                <article class="card tpl reveal" data-tilt="8" data-cat="criativo" data-name="Blog Papel" data-key="papel" tabindex="0" style="--d:.08s">
+                    <span class="check"><i class="fa-solid fa-check"></i></span>
+                    <div class="preview p-papel">
+                        <div class="bar"><i></i><i></i><i></i></div>
+                        <div class="body">
+                            <div class="row center"><div class="ln big w40"></div></div>
+                            <div class="row cols-3" style="grid-template-columns:2fr 1fr">
+                                <div class="row"><div class="blk soft" style="height:48px"></div><div class="ln big w80"></div><div class="ln w80"></div><div class="ln w70"></div></div>
+                                <div class="row"><div class="ln w80"></div><div class="ln w60"></div><div class="ln w70"></div><div class="ln w50"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tpl-info"><div><h3>Blog Papel</h3><p>Leitura limpa e editorial</p></div><span class="tpl-tag">Criativo</span></div>
+                </article>
+
+                <!-- 6 -->
+                <article class="card tpl reveal" data-tilt="8" data-cat="loja" data-name="Landing Pulse" data-key="pulse" tabindex="0" style="--d:.16s">
+                    <span class="check"><i class="fa-solid fa-check"></i></span>
+                    <div class="preview p-pulse">
+                        <div class="bar"><i></i><i></i><i></i></div>
+                        <div class="body">
+                            <div class="row center"><div class="ln acc w30"></div><div class="ln big w70"></div><div class="ln w50"></div><div class="pill"></div></div>
+                            <div class="row cols-3"><div class="blk" style="height:40px"></div><div class="blk" style="height:40px;opacity:.6"></div><div class="blk" style="height:40px;opacity:.35"></div></div>
+                        </div>
+                    </div>
+                    <div class="tpl-info"><div><h3>Landing Pulse</h3><p>Venda um produto em uma página</p></div><span class="tpl-tag">Loja</span></div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <div class="action-bar" id="actionBar" aria-live="polite">
+        <span>Modelo: <strong id="chosenName">—</strong></span>
+        <a href="#" class="btn btn-ghost btn-sm" id="demoTemplate" target="_blank" rel="noopener"><i class="fa-regular fa-eye"></i> Ver demo</a>
+        <a href="editor.html" class="btn btn-primary btn-sm" id="useTemplate">Usar este modelo <i class="fa-solid fa-arrow-right-long"></i></a>
+    </div>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="index.html" class="brand"><img src="./images/logo.png" alt="">ADT</a>
+            <span>© <span data-year>2026</span> ADT • Todos os direitos reservados</span>
+        </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+    <script src="js/layouts.js" defer></script>
+    <script type="module" src="js/scene.js"></script>
+</body>
+</html>
