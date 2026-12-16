@@ -112,6 +112,22 @@
         }
     }
 
+    // Versão estática (GitHub Pages): lá não existe PHP nem banco de dados,
+    // então login e cadastro mostram um aviso em vez de enviar o formulário.
+    // Rodando no XAMPP, nada muda.
+    if (alertBox && location.hostname.endsWith('github.io')) {
+        document.querySelectorAll('form[action$=".php"]').forEach((form) => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alertBox.innerHTML = 'Esta é a versão de demonstração (GitHub Pages), que não tem servidor PHP. '
+                    + 'Login e cadastro funcionam rodando o projeto no XAMPP. '
+                    + 'Você já pode testar os <a href="layouts.html" style="color:inherit;text-decoration:underline">modelos e o editor</a> sem conta.';
+                alertBox.className = 'form-alert is-success';
+                alertBox.hidden = false;
+            });
+        });
+    }
+
     // mostrar/ocultar senha
     document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
         btn.addEventListener('click', () => {

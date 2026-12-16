@@ -1,8 +1,10 @@
 <?php
+// Login: confere usuário e senha no banco e abre a sessão.
+// Recebe o POST de login.html e, se der certo, leva para a escolha de modelos.
 declare(strict_types=1);
 require __DIR__ . '/db.php';
 
-require_post('login.html');
+require_post('login.html');   // só aceita envio de formulário (POST)
 
 $user = trim((string)($_POST['username'] ?? ''));
 $pass = (string)($_POST['password'] ?? '');
@@ -13,6 +15,7 @@ if ($user === '' || $pass === '') {
 
 $conn = db('login.html');
 
+// Busca o usuário com prepared statement (protege contra SQL injection)
 try {
     $stmt = $conn->prepare('SELECT username, password FROM usuarios WHERE username = ? LIMIT 1');
     $stmt->bind_param('s', $user);
@@ -38,6 +41,7 @@ if (password_needs_rehash($row['password'], PASSWORD_DEFAULT)) {
     $up->close();
 }
 
+// Novo id de sessão ao logar: evita sequestro de sessão (session fixation)
 session_regenerate_id(true);
 $_SESSION['username'] = $row['username'];
 
